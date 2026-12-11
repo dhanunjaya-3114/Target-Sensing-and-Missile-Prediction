@@ -1,0 +1,76 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="A visual, educational machine learning lab for exploring abstract trajectory patterns and model classifications.">
+  <title>ORBITAL — Trajectory Intelligence Lab</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Orbital home"><span class="brand-mark">O<span></span></span><span>ORBITAL<small>INTELLIGENCE LAB</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span>Overview</a>
+        <a class="nav-link" href="#location"><span class="nav-icon">⌁</span>Location & lab</a>
+        <a class="nav-link" href="#model"><span class="nav-icon">◈</span>Model insights</a>
+        <a class="nav-link" href="#history"><span class="nav-icon">◷</span>Run history</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="side-status"><span class="live-dot"></span><span>LOCAL PROJECT</span><span class="status-right">READY</span></div>
+      <div class="profile"><div class="avatar">OL</div><div><strong>Open Lab</strong><small>Student workspace</small></div><span class="profile-menu">···</span></div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div><div class="top-actions"><span class="date-label">EDUCATIONAL SANDBOX</span><button class="icon-button" id="helpBtn" aria-label="About this project">?</button></div></header>
+      <section class="intro"><div><div class="eyebrow"><span class="live-dot"></span> MACHINE LEARNING · VISUAL SIMULATION</div><h1>Explore the data.<br><span>Follow the workflow.</span></h1><p class="intro-copy">Select a place, review its labeled environment snapshot, compare class probabilities, then choose a mode to see a normalized curve.</p></div><div class="intro-badge"><div class="badge-ring">✳</div><span>INTERACTIVE<br>LEARNING ENVIRONMENT</span></div></section>
+
+      <section class="location-grid" id="location" aria-label="Location and environment">
+        <article class="panel location-panel"><div class="panel-heading"><div><div class="section-kicker">START HERE / LOCATION</div><h2>Choose a location</h2></div><span class="feature-chip">LIVE MAP</span></div><p class="panel-desc">Type a place to see matching suggestions, or click the map. Then select Find area to load its weather.</p><form id="locationForm" class="location-form"><label class="sr-only" for="locationQuery">Search for an area or coordinates</label><input id="locationQuery" autocomplete="off" aria-autocomplete="list" aria-controls="locationChoices" placeholder="Start typing a city, area, or address"><button id="findAreaButton" type="submit" disabled>Find area <span>→</span></button></form><div id="locationChoices" class="location-choices" role="listbox" aria-label="Location suggestions"></div><div class="location-meta" id="locationMeta">Choose a suggestion or click the map.</div></article>
+        <article class="panel environment-panel"><div class="panel-heading"><div><div class="section-kicker">LOCATION CONTEXT</div><h2>Weather &amp; environment</h2></div><span class="demo-source" id="environmentStatus">WAITING</span></div><div class="environment-values"><div><small>TEMPERATURE</small><b id="envTemperature">—</b></div><div><small>FEELS LIKE</small><b id="envFeelsLike">—</b></div><div><small>HUMIDITY</small><b id="envHumidity">—</b></div><div><small>WIND SPEED / GUST</small><b id="envWind">—</b></div><div><small>WIND DIRECTION</small><b id="envWindDirection">—</b></div><div><small>ATMOSPHERIC CONDITION</small><b id="envAtmosphere">—</b></div><div><small>WEATHER</small><b id="envConditions">—</b></div><div><small>PRECIPITATION</small><b id="envPrecipitation">—</b></div><div><small>CLOUD COVER</small><b id="envCloud">—</b></div><div><small>PRESSURE</small><b id="envPressure">—</b></div><div><small>ELEVATION</small><b id="envElevation">—</b></div><div><small>TERRAIN</small><b id="envTerrain">—</b></div><div><small>UV INDEX</small><b id="envUv">—</b></div><div><small>SUNRISE / SUNSET</small><b id="envSun">—</b></div></div><div class="environment-foot" id="environmentFoot">Select a location and press Find area to load weather and environment data.</div></article>
+        <article class="panel map-panel"><div class="panel-heading"><div><div class="section-kicker">INTERACTIVE MAP</div><h2>Select a point</h2></div><button class="text-button" id="locateButton" type="button">◎ Use my location</button></div><div id="map" role="application" aria-label="OpenStreetMap map. Click to select a location."></div><div class="map-caption"><span><i class="live-dot"></i> Select a point, then press Find area for its weather</span><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report a map issue</a></div></article>
+      </section>
+
+      <section class="metrics" aria-label="Project summary">
+        <article class="metric-card"><div class="metric-top"><span>WORKFLOW</span><span class="metric-icon amber">⌁</span></div><strong>3 steps</strong><small>Location · class · simulation</small></article>
+        <article class="metric-card"><div class="metric-top"><span>SELECTED CLASS</span><span class="metric-icon green">✓</span></div><strong id="classMetric">Choose a location</strong><small>Model output</small></article>
+      </section>
+
+      <section class="workspace-grid" id="simulator">
+        <article class="panel trajectory-panel">
+          <div class="panel-heading"><div><div class="section-kicker">01 / VISUALIZATION</div><h2>Trajectory sandbox</h2></div><span class="pill"><span class="live-dot"></span> LIVE VIEW</span></div>
+          <p class="panel-desc">A smooth illustrative arc for your selected class and mode.</p>
+          <div class="chart-wrap"><div class="chart-y-label">NORMALIZED VERTICAL COORDINATE</div><canvas id="trajectoryCanvas" aria-label="Normalized simulation curve"></canvas><div class="chart-x-label">NORMALIZED HORIZONTAL COORDINATE</div><div class="chart-legend"><span><i class="legend-line"></i>Simulation curve</span><span><i class="legend-dash"></i>Reference</span></div></div>
+          <div class="chart-footer"><span><i class="legend-dot"></i> Visualized from normalized features</span><span class="mono" id="chartStatus">PROFILE 01 · READY</span></div>
+        </article>
+
+        <article class="panel controls-panel selection-panel">
+          <div class="panel-heading"><div><div class="section-kicker">02 / CLASSIFICATION</div><h2>Choose a class</h2></div><span class="result-tag">MODEL</span></div>
+          <p class="panel-desc">These class probabilities come from generated training data.</p>
+          <div id="classCards" class="selection-cards" aria-live="polite"><div class="empty-probability">Choose a location to calculate class scores.</div></div>
+          <div class="selection-divider"></div>
+          <div class="panel-heading mode-heading"><div><div class="section-kicker">03 / VISUAL VARIANT</div><h2>Choose a simulation</h2></div></div>
+          <p class="panel-desc">These scores use a simple invented formula based on wind, humidity, and selected labels.Select a mode to display its normalized illustrative curve.</p>
+          <div id="modeCards" class="selection-cards mode-cards"><div class="empty-probability">Select a class first.</div></div>
+          <details class="score-method">
+            <summary>How the scores are calculated</summary>
+            <p>The scores use a fixed formula based on wind speed, humidity, and the selected class and mode.</p>
+          </details>
+          <div class="simulation-score" id="simulationScore" aria-live="polite">Trajectory output will appear here.</div>
+        </article>
+      </section>
+
+      <section class="panel metrics-panel" id="model"><div class="panel-heading"><div><div class="section-kicker">04 / MODEL PERFORMANCE</div><h2>Performance metrics</h2></div><span class="feature-chip" id="evaluationStatus">COMPUTED AT TRAINING</span></div><div id="metricsTable" class="metrics-table"><div class="empty-probability">Run the model training command to compute evaluation metrics.</div></div><p class="disclaimer">Metrics describe only the generated synthetic dataset distribution.</p></section>
+      <section class="panel history-panel" id="history"><div class="panel-heading"><div><div class="section-kicker">05 / OPTIONAL LOCAL STORAGE</div><h2>Recent runs</h2></div><button class="text-button" id="clearHistory">Clear history</button></div><div id="historyList" class="history-list"><div class="empty-probability">No saved runs.</div></div><p class="disclaimer">History is stored in a local SQLite file on this machine and can be deleted here.</p></section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite">Classification updated</div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

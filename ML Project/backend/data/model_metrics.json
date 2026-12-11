@@ -1,0 +1,108 @@
+{
+  "model_version": "synthetic-rf-v2",
+  "dataset_rows": 1200,
+  "train_rows": 960,
+  "test_rows": 240,
+  "class_labels": [
+    "Ballistic Missile",
+    "Air Missile",
+    "Long-Range Missile"
+  ],
+  "comparison": {
+    "Logistic Regression": {
+      "accuracy": 0.975,
+      "precision_macro": 0.9765,
+      "recall_macro": 0.9759,
+      "f1_macro": 0.9755
+    },
+    "Decision Tree": {
+      "accuracy": 0.7917,
+      "precision_macro": 0.7883,
+      "recall_macro": 0.797,
+      "f1_macro": 0.7917
+    },
+    "Random Forest": {
+      "accuracy": 0.8708,
+      "precision_macro": 0.8762,
+      "recall_macro": 0.8729,
+      "f1_macro": 0.8745
+    }
+  },
+  "final_model": "Random Forest",
+  "confusion_matrix": [
+    [
+      85,
+      11,
+      0
+    ],
+    [
+      12,
+      64,
+      3
+    ],
+    [
+      0,
+      5,
+      60
+    ]
+  ],
+  "feature_importance": [
+    {
+      "feature": "x1",
+      "importance": 0.548757
+    },
+    {
+      "feature": "x0",
+      "importance": 0.118166
+    },
+    {
+      "feature": "x2",
+      "importance": 0.087617
+    },
+    {
+      "feature": "x3",
+      "importance": 0.07255
+    },
+    {
+      "feature": "x4_Desert",
+      "importance": 0.0352
+    },
+    {
+      "feature": "x5_Dry",
+      "importance": 0.025116
+    },
+    {
+      "feature": "x4_Mountain",
+      "importance": 0.025056
+    },
+    {
+      "feature": "x4_Coastal",
+      "importance": 0.02016
+    },
+    {
+      "feature": "x5_Humid",
+      "importance": 0.017817
+    },
+    {
+      "feature": "x4_Plateau",
+      "importance": 0.012271
+    },
+    {
+      "feature": "x4_Plain",
+      "importance": 0.011542
+    },
+    {
+      "feature": "x5_Normal",
+      "importance": 0.009853
+    },
+    {
+      "feature": "x5_Unstable",
+      "importance": 0.008271
+    },
+    {
+      "feature": "x5_Unknown",
+      "importance": 0.007626
+    }
+  ],
+  "disclaimer": "Computed on a held-out split of an artificial teaching dataset; not evidence about real-world behavior."
+}
